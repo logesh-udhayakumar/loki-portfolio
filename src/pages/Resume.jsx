@@ -5,7 +5,7 @@ import { FileText, Eye, Download, Info, Maximize2, X } from 'lucide-react';
 
 const Resume = () => {
   const [showPreview, setShowPreview] = useState(false);
-  const resumeGoogleDriveId = '18jM6XglDbaK272ryAbU39DCvywhkN6w2';
+  const resumeGoogleDriveId = '14lFsF1Y1dbXm4Peb22iIALg3ZBLe0KQc';
 
   // Links
   const viewLink = `https://drive.google.com/file/d/${resumeGoogleDriveId}/view?usp=sharing`;

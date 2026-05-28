@@ -13,6 +13,7 @@ import Projects from './pages/Projects';
 import CodingProfiles from './pages/CodingProfiles';
 import Articles from './pages/Articles';
 import Resume from './pages/Resume';
+import Certificates from './pages/Certificates';
 import Contact from './pages/Contact';
 
 // To animate routes, we need a wrapper component that uses useLocation
@@ -28,6 +29,7 @@ const AnimatedRoutes = () => {
         <Route path="/profiles" element={<CodingProfiles />} />
         <Route path="/articles" element={<Articles />} />
         <Route path="/resume" element={<Resume />} />
+        <Route path="/certificates" element={<Certificates />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
     </AnimatePresence>

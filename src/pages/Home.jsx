@@ -13,6 +13,7 @@ const navLinks = [
   { path: '/projects', label: 'Projects' },
   { path: '/profiles', label: 'Profiles' },
   { path: '/resume', label: 'Resume' },
+  { path: '/certificates', label: 'Certificates' },
   { path: '/contact', label: 'Contact' }
 ];
 
@@ -210,7 +211,7 @@ const Home = () => {
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
               <div className="stat-card">
-                <h3 className="text-gradient-primary" style={{ fontSize: '2rem' }}>3+</h3>
+                <h3 className="text-gradient-primary" style={{ fontSize: '2rem' }}>4+</h3>
                 <p>Years Experience</p>
               </div>
               <div className="stat-card">

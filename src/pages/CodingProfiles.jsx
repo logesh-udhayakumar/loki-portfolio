@@ -7,7 +7,7 @@ const profiles = [
   {
     platform: "LeetCode",
     username: "@logesh-udhayakumar",
-    stats: ["300+ Problems Solved", "Top 10% in Contests", "Badges: 5"],
+    stats: ["Consistent Problem Solver", "Active in Contests", "Focus on Algorithms & DS"],
     link: "https://leetcode.com/u/logesh-udhayakumar/",
     color: "#FFA116",
     icon: Code2
@@ -15,7 +15,7 @@ const profiles = [
   {
     platform: "GitHub",
     username: "@logesh-udhayakumar",
-    stats: ["50+ Repositories", "1k+ Contributions", "200+ Stars"],
+    stats: ["Active Contributor", "Open Source Enthusiast", "Diverse Project Portfolio"],
     link: "https://github.com/logesh-udhayakumar",
     color: "#ffffff",
     icon: Star
@@ -23,7 +23,7 @@ const profiles = [
   {
     platform: "HackerRank",
     username: "@logeshda890",
-    stats: ["5 Star Problem Solving", "Gold Badge in React"],
+    stats: ["Problem Solving Focus", "Dedicated to Continuous Learning"],
     link: "https://www.hackerrank.com/profile/logeshda890",
     color: "#00EA64",
     icon: Code2
