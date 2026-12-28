@@ -1,84 +1,29 @@
-import React, { useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Sphere, MeshDistortMaterial } from '@react-three/drei';
-import PageWrapper from '../components/PageWrapper';
+import React, { lazy, Suspense } from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Download, Mail, ChevronDown } from 'lucide-react';
+import { ArrowRight, FileText, Mail } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import PageWrapper from '../components/PageWrapper';
+import { useHeavyVisuals } from '../hooks';
 
-const navLinks = [
-  { path: '/', label: 'Home' },
-  { path: '/skills', label: 'Skills' },
-  { path: '/projects', label: 'Projects' },
-  { path: '/profiles', label: 'Profiles' },
-  { path: '/resume', label: 'Resume' },
-  { path: '/certificates', label: 'Certificates' },
-  { path: '/contact', label: 'Contact' }
+const HeroShape = lazy(() => import('../components/HeroShape'));
+
+const stats = [
+  { value: '4+', label: 'Years at Farms.io' },
+  { value: '30%', label: 'Less manual loan processing' },
+  { value: '3', label: 'Live projects with source code' }
 ];
 
-const FloatingShape = () => {
-  const meshRef = useRef();
-
-  useFrame((state) => {
-    const time = state.clock.getElapsedTime();
-    meshRef.current.rotation.x = time * 0.2;
-    meshRef.current.rotation.y = time * 0.3;
-  });
-
-  return (
-    <Sphere args={[1, 100, 200]} scale={2.5} ref={meshRef}>
-      <MeshDistortMaterial
-        color="#7928ca"
-        attach="material"
-        distort={0.4}
-        speed={1.5}
-        roughness={0.2}
-      />
-    </Sphere>
-  );
-};
-
 const Home = () => {
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const dropdownRef = useRef(null);
-
-  // Close dropdown when clicking outside
-  React.useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setIsDropdownOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  const showShape = useHeavyVisuals();
 
   return (
     <PageWrapper>
-      {/*
-        ┌─────────────────────────────────────────────┐
-        │  home-sections  (position: relative)        │
-        │  ┌──────────────┐  ┌──────────────────────┐ │
-        │  │  Hero text   │  │  3D Canvas (absolute)│ │
-        │  │              │  │  spans hero + about  │ │
-        │  └──────────────┘  └──────────────────────┘ │
-        │  ┌──────────────────────────────────────┐   │
-        │  │  About Me card                       │   │
-        │  └──────────────────────────────────────┘   │
-        └─────────────────────────────────────────────┘
-      */}
       <div className="home-sections">
 
         {/* 3D Canvas — absolutely positioned to span hero + about */}
         <div className="hero-3d-bg">
-          <Canvas camera={{ position: [0, 0, 5.5] }}>
-            <ambientLight intensity={0.5} />
-            <directionalLight position={[10, 10, 5]} intensity={1} />
-            <directionalLight position={[-10, -10, -5]} intensity={0.5} color="#ff0080" />
-            <FloatingShape />
-            <OrbitControls enableZoom={false} autoRotate autoRotateSpeed={2} />
-          </Canvas>
+          {showShape && <Suspense fallback={null}><HeroShape /></Suspense>}
         </div>
 
         {/* Mobile-only CSS orb (no Canvas overhead) */}
@@ -86,108 +31,33 @@ const Home = () => {
 
         {/* ── Hero Section ── */}
         <div className="hero-wrapper">
-          <motion.div
-            className="hero-content"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              style={{ fontSize: '1.1rem', color: 'var(--color-accent)', marginBottom: '8px' }}
-            >
-              Hi there, I am
-            </motion.h2>
+          <div className="hero-content">
+            <p className="hero-hello">Hi there, I am</p>
+            <h1>
+              Logesh <br />
+              <span className="text-gradient-primary">Udhayakumar</span>
+            </h1>
+            <p className="hero-role">Full-Stack Software Engineer</p>
+            <p className="hero-intro">
+              I build web apps with <strong>React.js, TypeScript and Node.js</strong>, and add AI to them.
+              At Farms.io I built a chatbot that turns <strong>plain English into validated SQL</strong>.
+            </p>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', lineHeight: '1.1', marginBottom: '16px' }}
-            >
-              <span style={{ whiteSpace: 'nowrap' }}>Logesh</span><br />
-              <span className="text-gradient-primary" style={{ display: 'inline-block' }}>Udhayakumar</span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5, duration: 1 }}
-              style={{ fontSize: '1rem', color: 'var(--color-text-secondary)', marginBottom: '28px', maxWidth: '480px' }}
-            >
-              Builds scalable and efficient <strong style={{ color: '#fff' }}>web applications</strong> with strong backend expertise.
-              Uses <strong style={{ color: '#fff' }}>AI tools</strong> to improve productivity and continuously learn new technologies.
-            </motion.p>
-
-            {/* Navigation Dropdown */}
-            <motion.div
-              ref={dropdownRef}
-              className="nav-dropdown-container"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.55 }}
-            >
-              <button
-                className="dropdown-trigger"
-                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              >
-                <span>Home</span>
-                <ChevronDown size={16} style={{ transform: isDropdownOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.3s' }} />
-              </button>
-
-              <AnimatePresence>
-                {isDropdownOpen && (
-                  <motion.div
-                    className="dropdown-menu"
-                    initial={{ opacity: 0, y: 10, scale: 0.95, x: "-50%" }}
-                    animate={{ opacity: 1, y: 0, scale: 1, x: "-50%" }}
-                    exit={{ opacity: 0, y: 10, scale: 0.95, x: "-50%" }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    {navLinks.filter(link => link.label !== 'Home').map((link) => (
-                      <Link
-                        key={link.path}
-                        to={link.path}
-                        className="dropdown-item"
-                        onClick={() => setIsDropdownOpen(false)}
-                      >
-                        {link.label}
-                      </Link>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-
-            {/* CTA Buttons */}
-            <motion.div
-              className="hero-buttons"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-            >
+            <div className="hero-buttons">
               <Link to="/projects" className="btn-primary hover-scale">
                 View My Work <ArrowRight size={18} />
               </Link>
               <Link to="/resume" className="btn-secondary hover-glass">
-                Resume <Download size={18} />
+                Resume <FileText size={18} />
               </Link>
-            </motion.div>
+            </div>
 
-            {/* Social Links */}
-            <motion.div
-              className="hero-socials"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.8 }}
-            >
-              <a href="https://github.com/logesh-udhayakumar" target="_blank" rel="noreferrer" className="social-icon"><FaGithub size={22} /></a>
-              <a href="https://www.linkedin.com/in/logesh-udhayakumar/" target="_blank" rel="noreferrer" className="social-icon"><FaLinkedin size={22} /></a>
-              <Link to="/contact" className="social-icon"><Mail size={22} /></Link>
-            </motion.div>
-          </motion.div>
+            <div className="hero-socials">
+              <a href="https://github.com/logesh-udhayakumar" target="_blank" rel="noreferrer" className="social-icon" aria-label="GitHub"><FaGithub size={22} /></a>
+              <a href="https://www.linkedin.com/in/logesh-udhayakumar/" target="_blank" rel="noreferrer" className="social-icon" aria-label="LinkedIn"><FaLinkedin size={22} /></a>
+              <Link to="/contact" className="social-icon" aria-label="Contact me"><Mail size={22} /></Link>
+            </div>
+          </div>
         </div>
 
         {/* ── About Me Section ── */}
@@ -202,22 +72,24 @@ const Home = () => {
             About <span className="text-gradient-accent">Me</span>
           </h2>
           <div className="about-grid">
-            <p style={{ color: 'var(--color-text-secondary)', fontSize: '1rem', lineHeight: '1.8' }}>
-              I am a software engineer focused on building efficient, scalable, and reliable applications.
-              I pay close attention to performance, data integrity, and clean code practices. I prefer solving
-              problems with clear, logical approaches rather than overcomplicating solutions. I actively use AI
-              tools to improve development efficiency, assist in problem-solving, and accelerate learning, while
-              continuously upgrading my skills to stay aligned with evolving technologies.
-            </p>
+            <div className="about-text">
+              <p>
+                I'm a full-stack engineer at Farms.io, an agri-tech SaaS company in Chennai. Since June 2022
+                I've worked across its backend services, databases and React frontends.
+              </p>
+              <p>
+                My main work there is a text-to-SQL chatbot for non-technical users, a PHP-to-React
+                migration that I led, and a loan module for farmer credit.
+              </p>
+              <Link to="/experience">See my work experience <ArrowRight size={16} /></Link>
+            </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-              <div className="stat-card">
-                <h3 className="text-gradient-primary" style={{ fontSize: '2rem' }}>4+</h3>
-                <p>Years Experience</p>
-              </div>
-              <div className="stat-card">
-                <h3 className="text-gradient-accent" style={{ fontSize: '2rem' }}>10+</h3>
-                <p>Projects Completed</p>
-              </div>
+              {stats.map(({ value, label }) => (
+                <div className="stat-card" key={label}>
+                  <strong>{value}</strong>
+                  <span>{label}</span>
+                </div>
+              ))}
             </div>
           </div>
         </motion.div>
@@ -246,60 +118,17 @@ const Home = () => {
         }
         .hero-orb-mobile { display: none; }
 
-        /* ── Nav Dropdown ── */
-        .nav-dropdown-container {
-          display: none; /* Hide on desktop */
-          position: relative;
-          margin-bottom: 20px;
-          z-index: 10;
-          pointer-events: auto;
-        }
-        .dropdown-trigger {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          padding: 10px 20px;
-          background: rgba(255, 255, 255, 0.05);
-          border: 1px solid var(--color-border);
-          border-radius: 12px;
-          color: #fff;
-          font-weight: 600;
-          cursor: pointer;
-          transition: all 0.3s;
-          font-size: 0.9rem;
-        }
-        .dropdown-trigger:hover {
-          background: rgba(255, 255, 255, 0.1);
-          border-color: var(--color-primary);
-        }
-        .dropdown-menu {
-          position: absolute;
-          top: calc(100% + 8px);
-          left: 50%;
-          transform: translateX(-50%);
-          width: 180px;
-          background: rgba(10, 10, 26, 0.9);
-          backdrop-filter: blur(20px);
-          -webkit-backdrop-filter: blur(20px);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          border-radius: 12px;
-          overflow: hidden;
-          box-shadow: 0 15px 35px rgba(0,0,0,0.6);
-        }
-        .dropdown-item {
-          display: block;
-          padding: 12px 20px;
-          color: var(--color-text-secondary);
-          font-size: 0.9rem;
-          transition: all 0.2s;
-          border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-        .dropdown-item:last-child { border-bottom: none; }
-        .dropdown-item:hover {
-          background: var(--color-surface-hover);
-          color: #fff;
-          padding-left: 25px;
-        }
+        /* ── Hero text ── */
+        .hero-hello { font-size: 1.1rem; color: var(--color-accent); margin-bottom: 8px; }
+        .hero-content h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.1; margin-bottom: 12px; }
+        .hero-role { font-size: clamp(1.15rem, 2.2vw, 1.5rem); font-weight: 600; margin-bottom: 14px; }
+        .hero-intro { color: var(--color-text-secondary); margin-bottom: 28px; max-width: 480px; }
+        .hero-intro strong { color: #fff; }
+
+        /* ── About text ── */
+        .about-text { display: flex; flex-direction: column; gap: 16px; color: var(--color-text-secondary); line-height: 1.8; }
+        .about-text a { display: inline-flex; align-items: center; gap: 6px; color: var(--color-accent); font-weight: 500; }
+        .about-text a:hover { text-decoration: underline; }
 
         /* ── Hero Layout ── */
         .hero-wrapper {
@@ -372,7 +201,7 @@ const Home = () => {
           margin-top: 32px;
         }
         .social-icon { color: var(--color-text-secondary); transition: color 0.3s, transform 0.3s; }
-        .social-icon:hover { color: var(--color-primary); transform: translateY(-3px); }
+        .social-icon:hover { color: var(--color-primary-text); transform: translateY(-3px); }
 
         /* ── Hover effects ── */
         .hover-scale:hover { transform: scale(1.05); }
@@ -402,11 +231,12 @@ const Home = () => {
           border-left: 4px solid var(--color-primary);
           border-radius: 8px;
         }
+        .stat-card strong { display: block; font: 700 2rem/1.2 var(--font-heading); color: var(--color-accent); }
 
         /* ════════════════════════════
-           MOBILE & TABLET ≤ 968px
+           MOBILE & TABLET ≤ 1024px
            ════════════════════════════ */
-        @media (max-width: 968px) {
+        @media (max-width: 1024px) {
           /* Hide heavy 3D canvas on mobile */
           .hero-3d-bg { display: none !important; }
 
@@ -440,7 +270,7 @@ const Home = () => {
             text-align: center;
             pointer-events: auto !important;
           }
-          .hero-content p { font-size: 0.95rem !important; max-width: 100% !important; }
+          .hero-intro { max-width: 100%; }
 
           /* Buttons: equal-width, stacked, centered */
           .hero-buttons {
@@ -458,9 +288,6 @@ const Home = () => {
           }
 
           .hero-socials { justify-content: center; margin-top: 24px; }
-
-          /* Show dropdown only on mobile/tablet where desktop nav is hidden */
-          .nav-dropdown-container { display: block; }
 
           /* About Card */
           .about-card { margin-top: 40px; padding: 28px 16px; }

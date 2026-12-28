@@ -41,7 +41,7 @@ const Breadcrumbs = () => {
           <React.Fragment key={to}>
             <ChevronRight size={14} style={{ opacity: 0.5 }} />
             {last ? (
-              <span style={{ color: 'var(--color-primary)', fontWeight: '600', textTransform: 'capitalize' }}>
+              <span style={{ color: 'var(--color-primary-text)', fontWeight: '600', textTransform: 'capitalize' }}>
                 {value.replace(/-/g, ' ')}
               </span>
             ) : (
@@ -55,7 +55,7 @@ const Breadcrumbs = () => {
 
       <style>{`
         .hover-primary:hover {
-          color: var(--color-primary);
+          color: var(--color-primary-text);
         }
       `}</style>
     </motion.nav>

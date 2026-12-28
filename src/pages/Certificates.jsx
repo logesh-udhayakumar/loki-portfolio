@@ -80,6 +80,7 @@ const Certificates = () => {
                           className="copy-btn" 
                           onClick={() => handleCopy(cert.id, cert.certId)}
                           title="Copy ID"
+                          aria-label="Copy certificate ID"
                         >
                           {copiedId === cert.id ? <Check size={14} color="#4ade80" /> : <Copy size={14} />}
                         </button>
@@ -117,6 +118,7 @@ const Certificates = () => {
                     whileTap={{ scale: 0.98 }}
                     className="action-btn primary"
                     title="Download PDF"
+                    aria-label="Download certificate"
                   >
                     <Download size={18} />
                   </motion.a>
@@ -129,6 +131,7 @@ const Certificates = () => {
                     whileTap={{ scale: 0.98 }}
                     className="action-btn secondary"
                     title="Open in Drive"
+                    aria-label="Open certificate in Drive"
                   >
                     <ExternalLink size={18} />
                   </motion.a>
@@ -163,7 +166,7 @@ const Certificates = () => {
       <style>{`
         .certificates-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+          grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
           gap: 30px;
           width: 100%;
           max-width: 1000px;
@@ -213,7 +216,7 @@ const Certificates = () => {
         }
 
         .cert-info p {
-          color: var(--color-primary);
+          color: var(--color-primary-text);
           font-weight: 500;
           font-size: 0.85rem;
           letter-spacing: 1px;
@@ -263,14 +266,14 @@ const Certificates = () => {
 
         .copy-btn:hover {
           background: rgba(255, 255, 255, 0.1);
-          color: var(--color-primary);
+          color: var(--color-primary-text);
         }
 
         .verify-link {
           display: flex;
           align-items: center;
           gap: 6px;
-          color: var(--color-primary);
+          color: var(--color-primary-text);
           font-size: 0.85rem;
           font-weight: 600;
           text-decoration: none;

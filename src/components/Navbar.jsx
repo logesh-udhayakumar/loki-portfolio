@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, User, Briefcase, Code, BookOpen, FileText, Send, Menu, X, Share2, Rocket, Award } from 'lucide-react';
+import { Home, Briefcase, Building2, Code, FileText, Send, Menu, X, Share2, Award } from 'lucide-react';
 
 const navLinks = [
   { path: '/', label: 'Home', icon: Home },
-  { path: '/skills', label: 'Skills', icon: Code },
+  { path: '/experience', label: 'Experience', icon: Building2 },
   { path: '/projects', label: 'Projects', icon: Briefcase },
-  { path: '/profiles', label: 'Profiles', icon: Share2 },
+  { path: '/skills', label: 'Skills', icon: Code },
   { path: '/resume', label: 'Resume', icon: FileText },
   { path: '/certificates', label: 'Certificates', icon: Award },
+  { path: '/profiles', label: 'Profiles', icon: Share2 },
   { path: '/contact', label: 'Contact', icon: Send }
 ];
 
@@ -33,10 +34,7 @@ const Navbar = () => {
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
+      <nav
         style={{
           position: 'fixed',
           top: 0,
@@ -69,11 +67,11 @@ const Navbar = () => {
             gap: '8px'
           }}>
             <span className="text-gradient-primary">LU.</span>
-            <span style={{ fontSize: '1rem', fontWeight: 500, color: 'var(--color-text-secondary)', display: 'none' }} className="hide-mobile">Logesh Udhayakumar</span>
+            <span style={{ fontSize: '1rem', fontWeight: 500, letterSpacing: 'normal', color: 'var(--color-text-secondary)' }} className="hide-mobile">Logesh Udhayakumar</span>
           </NavLink>
 
           {/* Desktop Nav */}
-          <div style={{ display: 'flex', gap: '10px' }} className="nav-desktop">
+          <div style={{ display: 'flex', gap: '4px' }} className="nav-desktop">
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
@@ -82,7 +80,7 @@ const Navbar = () => {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px',
-                  padding: '8px 16px',
+                  padding: '8px 11px',
                   borderRadius: '12px',
                   fontSize: '0.9rem',
                   fontWeight: '500',
@@ -95,7 +93,7 @@ const Navbar = () => {
               >
                 {({ isActive }) => (
                   <>
-                    <link.icon size={16} color={isActive ? 'var(--color-primary)' : 'currentColor'} />
+                    <link.icon size={16} color={isActive ? 'var(--color-primary-text)' : 'currentColor'} />
                     <span>{link.label}</span>
                     {isActive && (
                       <motion.div
@@ -120,18 +118,21 @@ const Navbar = () => {
           {/* Mobile Menu Toggle */}
           <button
             className="mobile-toggle"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             style={{
               background: 'transparent',
               color: 'var(--color-text-primary)',
               cursor: 'pointer',
-              display: 'none', // Controlled via CSS later
+              padding: '10px',
+              margin: '-10px',
             }}
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
@@ -146,7 +147,9 @@ const Navbar = () => {
               top: '70px',
               left: '20px',
               right: '20px',
-              background: 'var(--color-bg)',
+              background: '#0d0824',
+              maxHeight: 'calc(100vh - 90px)',
+              overflowY: 'auto',
               zIndex: 99,
               padding: '20px',
               display: 'flex',
@@ -167,7 +170,7 @@ const Navbar = () => {
                   padding: '12px 16px',
                   borderRadius: '12px',
                   fontSize: '1.1rem',
-                  color: isActive ? 'var(--color-primary)' : 'var(--color-text-primary)',
+                  color: isActive ? 'var(--color-primary-text)' : 'var(--color-text-primary)',
                   background: isActive ? 'var(--color-surface-hover)' : 'transparent',
                 })}
               >
@@ -180,14 +183,17 @@ const Navbar = () => {
       </AnimatePresence>
 
       <style>{`
-        @media (max-width: 968px) {
+        .hide-mobile { white-space: nowrap; }
+        .mobile-toggle { display: none; line-height: 0; }
+        @media (max-width: 1024px) {
           .nav-desktop { display: none !important; }
-          .mobile-toggle { display: none !important; }
-          .hide-mobile { display: none !important; }
+          .mobile-toggle { display: block; }
         }
-        @media (min-width: 969px) {
-          .hide-mobile { display: inline-block !important; }
+        @media (min-width: 1025px) {
           .mobile-menu-overlay { display: none !important; }
+        }
+        @media (min-width: 1025px) and (max-width: 1150px) {
+          .hide-mobile { display: none; }
         }
       `}</style>
     </>

@@ -76,7 +76,7 @@ const Contact = () => {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '25px' }}>
               <div className="contact-item">
-                <div className="icon-box"><Mail size={24} color="var(--color-primary)" /></div>
+                <div className="icon-box"><Mail size={24} color="var(--color-primary-text)" /></div>
                 <div>
                   <h4 style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem' }}>Email</h4>
                   <p style={{ fontWeight: 500 }}>logeshudhayakumar18@gmail.com</p>
@@ -134,6 +134,7 @@ const Contact = () => {
                     <input
                       type="text"
                       placeholder="Your Name"
+                      aria-label="Your Name"
                       className="form-input"
                       {...register("name", { required: true })}
                     />
@@ -144,6 +145,7 @@ const Contact = () => {
                     <input
                       type="email"
                       placeholder="Your Email"
+                      aria-label="Your Email"
                       className="form-input"
                       {...register("email", { required: true, pattern: /^\S+@\S+$/i })}
                     />
@@ -153,6 +155,7 @@ const Contact = () => {
                   <div>
                     <textarea
                       placeholder="Your Message..."
+                      aria-label="Your Message"
                       rows="5"
                       className="form-input"
                       {...register("message", { required: true })}

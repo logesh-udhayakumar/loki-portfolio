@@ -13,17 +13,8 @@ const pageVariants = {
     y: 0,
     scale: 1,
     transition: {
-      duration: 0.6,
+      duration: 0.35,
       ease: [0.22, 1, 0.36, 1] // Cinematic easing
-    }
-  },
-  out: {
-    opacity: 0,
-    y: -20,
-    scale: 1.02,
-    transition: {
-      duration: 0.4,
-      ease: [0.22, 1, 0.36, 1]
     }
   }
 };
@@ -33,7 +24,6 @@ const PageWrapper = ({ children, className = "" }) => {
     <motion.div
       initial="initial"
       animate="in"
-      exit="out"
       variants={pageVariants}
       className={`page-container ${className}`}
     >
