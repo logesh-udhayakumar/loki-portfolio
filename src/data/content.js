@@ -96,9 +96,9 @@ export const projects = [
 
 export const skills = [
   { category: 'Languages', items: ['JavaScript (ES6+)', 'TypeScript', 'SQL', 'HTML5', 'CSS3', 'Java (for DSA)'] },
-  { category: 'Frontend', items: ['React.js', 'Next.js', 'Tailwind CSS', 'Bootstrap', 'Responsive Web Design'] },
+  { category: 'Frontend', items: ['React.js', 'Next.js', 'Tailwind CSS', 'Responsive Web Design'] },
   { category: 'Backend', items: ['Node.js', 'PHP', 'REST APIs', 'FastAPI (with Apache NiFi)', 'Authentication', 'Role-Based Access Control'] },
-  { category: 'Databases', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Supabase', 'Prisma ORM', 'Schema Design', 'Query Optimization'] },
+  { category: 'Databases', items: ['PostgreSQL', 'MySQL', 'Redis', 'Supabase', 'Prisma ORM', 'Schema Design', 'Query Optimization'] },
   { category: 'AI & LLM', items: ['LLM API Integration (Gemini, Groq)', 'Text-to-SQL', 'Prompt Engineering', 'Claude Code', 'GitHub Copilot'] },
   { category: 'Tools & Platforms', items: ['Git', 'GitHub Actions', 'Vercel', 'Vitest', 'Postman', 'Jira', 'Liquibase', 'Apache NiFi'] }
 ];
