@@ -1,17 +1,11 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import PageWrapper from '../components/PageWrapper';
-import { FileText, Eye, Download, Info, Maximize2, X } from 'lucide-react';
+import { FileText, Eye, Download, Maximize2, X } from 'lucide-react';
+import { resumeFile } from '../data/content';
 
 const Resume = () => {
   const [showPreview, setShowPreview] = useState(false);
-  const resumeGoogleDriveId = '14lFsF1Y1dbXm4Peb22iIALg3ZBLe0KQc';
-
-  // Links
-  const viewLink = `https://drive.google.com/file/d/${resumeGoogleDriveId}/view?usp=sharing`;
-  const previewLink = `https://drive.google.com/file/d/${resumeGoogleDriveId}/preview`;
-  const downloadLink = `https://drive.google.com/uc?export=download&id=${resumeGoogleDriveId}`;
-
   return (
     <PageWrapper>
       <div className="page-center" style={{ alignItems: 'center' }}>
@@ -32,7 +26,7 @@ const Resume = () => {
             </div>
             <div className="resume-info">
               <h2>Logesh Udhayakumar</h2>
-              <p>SOFTWARE ENGINEER</p>
+              <p>FULL-STACK SOFTWARE ENGINEER</p>
             </div>
           </div>
 
@@ -42,14 +36,15 @@ const Resume = () => {
               onClick={() => setShowPreview(!showPreview)}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className={`action-btn ${showPreview ? 'active' : ''}`}
+              className={`action-btn read-online ${showPreview ? 'active' : ''}`}
             >
               {showPreview ? <X size={18} /> : <Eye size={18} />}
               {showPreview ? 'Close Preview' : 'Read Online'}
             </motion.button>
 
             <motion.a
-              href={downloadLink}
+              href={resumeFile}
+              download
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="action-btn primary"
@@ -58,14 +53,14 @@ const Resume = () => {
             </motion.a>
 
             <motion.a
-              href={viewLink}
+              href={resumeFile}
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="action-btn secondary"
             >
-              <Maximize2 size={18} /> Open in Drive
+              <Maximize2 size={18} /> Open in New Tab
             </motion.a>
           </div>
 
@@ -79,10 +74,9 @@ const Resume = () => {
                 className="resume-preview-wrapper"
               >
                 <iframe
-                  src={previewLink}
+                  src={resumeFile}
                   width="100%"
                   height="100%"
-                  allow="autoplay"
                   style={{ border: 'none', borderRadius: '12px' }}
                   title="Resume Preview"
                 ></iframe>
@@ -130,7 +124,7 @@ const Resume = () => {
         }
 
         .resume-info p {
-          color: var(--color-primary);
+          color: var(--color-primary-text);
           font-weight: 600;
           letter-spacing: 2px;
           font-size: 0.9rem;
@@ -178,21 +172,9 @@ const Resume = () => {
           border: 1px solid var(--color-border);
         }
 
-        .permission-note {
-          display: flex;
-          gap: 12px;
-          padding: 16px;
-          background: rgba(255, 255, 255, 0.03);
-          border-radius: 12px;
-          align-items: center;
-          font-size: 0.85rem;
-          color: var(--color-text-secondary);
-        }
-
-        .note-icon { color: var(--color-primary); flex-shrink: 0; }
-        .highlight { color: #fff; font-weight: 600; }
-
         @media (max-width: 600px) {
+          /* Most phone browsers can't show a PDF inside a page */
+          .read-online, .resume-preview-wrapper { display: none; }
           .resume-container { padding: 25px; }
           .resume-header { flex-direction: column; text-align: center; }
           .resume-actions { grid-template-columns: 1fr; }

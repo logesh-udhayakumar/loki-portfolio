@@ -7,7 +7,7 @@ const profiles = [
   {
     platform: "LeetCode",
     username: "@logesh-udhayakumar",
-    stats: ["Consistent Problem Solver", "Active in Contests", "Focus on Algorithms & DS"],
+    stats: ["Practising data structures and algorithms in Java"],
     link: "https://leetcode.com/u/logesh-udhayakumar/",
     color: "#FFA116",
     icon: Code2
@@ -15,7 +15,7 @@ const profiles = [
   {
     platform: "GitHub",
     username: "@logesh-udhayakumar",
-    stats: ["Active Contributor", "Open Source Enthusiast", "Diverse Project Portfolio"],
+    stats: ["Source code for Klear View, Aria and Weather Dashboard", "Automated tests with GitHub Actions"],
     link: "https://github.com/logesh-udhayakumar",
     color: "#ffffff",
     icon: Star
@@ -23,7 +23,7 @@ const profiles = [
   {
     platform: "HackerRank",
     username: "@logeshda890",
-    stats: ["Problem Solving Focus", "Dedicated to Continuous Learning"],
+    stats: ["Problem-solving practice"],
     link: "https://www.hackerrank.com/profile/logeshda890",
     color: "#00EA64",
     icon: Code2
@@ -79,7 +79,7 @@ const CodingProfiles = () => {
               </div>
 
               <h3 style={{ fontSize: '1.5rem', marginBottom: '5px' }}>{profile.platform}</h3>
-              <p style={{ color: 'var(--color-primary)', fontSize: '0.9rem', marginBottom: '20px', fontWeight: 500 }}>
+              <p style={{ color: 'var(--color-primary-text)', fontSize: '0.9rem', marginBottom: '20px', fontWeight: 500 }}>
                 {profile.username}
               </p>
 
@@ -92,7 +92,7 @@ const CodingProfiles = () => {
                     alignItems: 'center',
                     gap: '8px'
                   }}>
-                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: profile.color }} />
+                    <span style={{ width: '6px', height: '6px', flexShrink: 0, borderRadius: '50%', background: profile.color }} />
                     {stat}
                   </li>
                 ))}
